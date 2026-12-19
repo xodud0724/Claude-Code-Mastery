@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>서버 개발자 포트폴리오</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Portfolio</div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#intro" class="nav-link" data-section="intro">소개</a></li>
+                <li><a href="#projects" class="nav-link" data-section="projects">프로젝트</a></li>
+                <li><a href="#personality" class="nav-link" data-section="personality">성격</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">연락처</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Section 1: Intro -->
+    <section id="intro" class="section intro-section">
+        <div class="container">
+            <div class="intro-content">
+                <h1 class="intro-title">김태영</h1>
+                <p class="intro-subtitle">Backend Developer</p>
+                <p class="intro-description">
+                    대규모 트래픽과 실시간 통신을 안정적으로 처리하는<br>
+                    백엔드를 개발하는 서버 개발자입니다.
+                </p>
+                <div class="tech-stack">
+                    <span class="tech-badge">Java</span>
+                    <span class="tech-badge">Spring Boot</span>
+                    <span class="tech-badge">MySQL</span>
+                    <span class="tech-badge">Redis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: Projects -->
+    <section id="projects" class="section projects-section">
+        <div class="container">
+            <h2 class="section-title">프로젝트</h2>
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">채팅 서버 구현</h3>
+                        <span class="project-period">2023.03 - 2023.06</span>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Spring Boot</span>
+                        <span class="tech-tag">WebSocket</span>
+                    </div>
+                    <p class="project-description">
+                        WebSocket을 기반으로 실시간 양방향 통신이 가능한 채팅 서버를 구현했습니다. 동시 접속자 관리, 메시지 브로드캐스팅, 채팅방별 격리 처리 등을 담당했으며, 최대 5천 명 이상의 동시 접속을 안정적으로 처리할 수 있도록 최적화했습니다.
+                    </p>
+                    <div class="project-footer">
+                        <a href="#" class="project-link">GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">대규모 트래픽 처리 서버</h3>
+                        <span class="project-period">2023.09 - 2023.12</span>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Redis</span>
+                        <span class="tech-tag">Nginx</span>
+                        <span class="tech-tag">Docker</span>
+                    </div>
+                    <p class="project-description">
+                        Redis 캐싱과 Nginx 로드밸런싱을 활용하여 대규모 트래픽을 효율적으로 처리하는 서버 아키텍처를 설계 및 구현했습니다. 데이터베이스 쿼리 최적화, 캐시 전략 수립, Docker 컨테이너화를 통해 초당 5만 건 이상의 요청을 처리할 수 있도록 개선했습니다.
+                    </p>
+                    <div class="project-footer">
+                        <a href="#" class="project-link">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Personality -->
+    <section id="personality" class="section personality-section">
+        <div class="container">
+            <h2 class="section-title">성격 및 강점</h2>
+            <div class="personality-grid">
+                <!-- Trait 1 -->
+                <div class="personality-card">
+                    <h3 class="personality-title">원활한 의사소통</h3>
+                    <p class="personality-description">
+                        팀 내에서 명확하고 효율적인 커뮤니케이션을 중시합니다.
+                        복잡한 기술적 내용도 이해하기 쉽게 설명하려 노력하며,
+                        프로젝트 진행 중 백엔드와 프론트엔드 팀 간 의견 충돌이 생겼을 때 양쪽의 입장을 정리하고 공통의 목표를 제시해 효과적으로 문제를 해결한 경험이 있습니다.
+                    </p>
+                </div>
+
+                <!-- Trait 2 -->
+                <div class="personality-card">
+                    <h3 class="personality-title">원만한 대인관계</h3>
+                    <p class="personality-description">
+                        다양한 배경과 관점을 가진 사람들과 함께 일하는 것을 즐깁니다.
+                        서로를 존중하고 이해하는 팀 문화를 만드는 데 적극적이며,
+                        경력 초기에 경험 많은 선배 개발자부터 신입 개발자까지 다양한 팀원들과 협업하면서 각자의 강점을 살려 더 큰 시너지를 만들어낼 수 있다는 것을 배웠습니다.
+                    </p>
+                </div>
+
+                <!-- Trait 3 -->
+                <div class="personality-card">
+                    <h3 class="personality-title">책임감</h3>
+                    <p class="personality-description">
+                        맡은 일에 대한 책임을 다하고, 마지막까지 완성도 있게 마무리합니다.
+                        문제가 발생하면 적극적으로 해결책을 찾고 팀에 알리며,
+                        프로젝트 일정이 촉박할 때도 품질을 타협하지 않고 코드 리뷰와 테스트를 철저히 진행해 버그를 최소화하고 유지보수 가능한 결과물을 만드는 데 최선을 다합니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Contact -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2 class="section-title">연락처</h2>
+            <div class="contact-grid">
+                <!-- Phone -->
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <h3 class="contact-label">전화</h3>
+                    <a href="tel:010-1234-5678" class="contact-link">010-1234-5678</a>
+                </div>
+
+                <!-- Email -->
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <h3 class="contact-label">이메일</h3>
+                    <a href="mailto:taeyoung.dev@gmail.com" class="contact-link">taeyoung.dev@gmail.com</a>
+                </div>
+
+                <!-- Instagram -->
+                <div class="contact-item">
+                    <div class="contact-icon">📷</div>
+                    <h3 class="contact-label">인스타그램</h3>
+                    <a href="https://instagram.com/taeyoung_dev" target="_blank" class="contact-link">taeyoung_dev</a>
+                </div>
+
+                <!-- Naver Blog -->
+                <div class="contact-item">
+                    <div class="contact-icon">📝</div>
+                    <h3 class="contact-label">블로그</h3>
+                    <a href="https://blog.naver.com/taeyoung_dev" target="_blank" class="contact-link">taeyoung_dev</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

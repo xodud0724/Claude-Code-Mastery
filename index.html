@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘의 운세</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #d4af7a;
+    --gold-bright: #f3d9a4;
+    --bg-deep: #0a0518;
+    --bg-mid: #1a0f2e;
+    --purple: #7b5ec7;
+    --card-back: #1e1338;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 50% 20%, var(--bg-mid) 0%, var(--bg-deep) 70%);
+    color: var(--gold-bright);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 6vh 5vw 8vh;
+    position: relative;
+  }
+
+  /* twinkling star field */
+  .stars, .stars::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20% 30%, rgba(243,217,164,0.8), transparent),
+      radial-gradient(1.5px 1.5px at 65% 15%, rgba(243,217,164,0.6), transparent),
+      radial-gradient(1px 1px at 80% 60%, rgba(243,217,164,0.7), transparent),
+      radial-gradient(1.5px 1.5px at 35% 75%, rgba(243,217,164,0.5), transparent),
+      radial-gradient(1px 1px at 50% 45%, rgba(243,217,164,0.6), transparent),
+      radial-gradient(1.5px 1.5px at 90% 85%, rgba(243,217,164,0.6), transparent),
+      radial-gradient(1px 1px at 10% 90%, rgba(243,217,164,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 75% 35%, rgba(243,217,164,0.7), transparent);
+    background-repeat: repeat;
+    background-size: 400px 400px;
+    animation: twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: 0.5; }
+    to { opacity: 1; }
+  }
+
+  h1 {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    letter-spacing: 0.15em;
+    color: var(--gold-bright);
+    text-shadow: 0 0 20px rgba(212,175,122,0.5), 0 0 40px rgba(123,94,199,0.3);
+    margin: 0 0 0.3em;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .subtitle {
+    font-size: clamp(0.95rem, 2.2vw, 1.15rem);
+    color: #b8a8d9;
+    letter-spacing: 0.08em;
+    margin-bottom: 5vh;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .stage {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .card-scene {
+    perspective: 1200px;
+    width: min(60vw, 220px);
+    height: min(90vw, 330px);
+    margin-bottom: 4vh;
+  }
+
+  .card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: pointer;
+  }
+
+  .card.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .card.shuffling {
+    animation: shuffle 0.6s ease-in-out;
+  }
+  @keyframes shuffle {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-8px) rotate(-3deg); }
+    75% { transform: translateX(8px) rotate(3deg); }
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 25px rgba(123,94,199,0.4), 0 0 50px rgba(212,175,122,0.15), inset 0 0 30px rgba(123,94,199,0.15);
+  }
+
+  .card-back {
+    background:
+      repeating-linear-gradient(45deg, rgba(212,175,122,0.08) 0 2px, transparent 2px 14px),
+      radial-gradient(circle at 50% 50%, var(--purple) 0%, var(--card-back) 75%);
+  }
+
+  .card-back::before {
+    content: "✦";
+    font-size: 2.5rem;
+    color: var(--gold-bright);
+    text-shadow: 0 0 15px rgba(243,217,164,0.7);
+  }
+
+  .card-front {
+    background: radial-gradient(circle at 50% 30%, #2a1a4a 0%, var(--card-back) 80%);
+    transform: rotateY(180deg);
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .card-symbol {
+    font-size: clamp(2.5rem, 8vw, 3.2rem);
+    filter: drop-shadow(0 0 12px rgba(243,217,164,0.6));
+    margin-bottom: 0.4em;
+  }
+
+  .card-name {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    letter-spacing: 0.1em;
+    color: var(--gold-bright);
+  }
+
+  .card-keyword {
+    font-size: 0.85rem;
+    color: #b8a8d9;
+    margin-top: 0.3em;
+    letter-spacing: 0.05em;
+  }
+
+  .message-box {
+    min-height: 4.5em;
+    max-width: 380px;
+    text-align: center;
+    font-size: clamp(1.05rem, 2.6vw, 1.25rem);
+    line-height: 1.6;
+    color: #e8dcc8;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+    padding: 0 0.5rem;
+  }
+
+  .message-box.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .message-box::before,
+  .message-box::after {
+    content: "✦";
+    color: var(--gold);
+    font-size: 0.8rem;
+    display: inline-block;
+    margin: 0 0.5em;
+    vertical-align: middle;
+    opacity: 0.7;
+  }
+
+  button {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+    letter-spacing: 0.12em;
+    color: var(--gold-bright);
+    background: linear-gradient(180deg, rgba(123,94,199,0.25), rgba(30,19,56,0.6));
+    border: 1.5px solid var(--gold);
+    border-radius: 999px;
+    padding: 0.9em 2.4em;
+    margin-top: 3vh;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, transform 0.2s ease, background 0.3s ease;
+    box-shadow: 0 0 12px rgba(212,175,122,0.25);
+  }
+
+  button:hover {
+    box-shadow: 0 0 22px rgba(212,175,122,0.6), 0 0 40px rgba(123,94,199,0.4);
+    background: linear-gradient(180deg, rgba(123,94,199,0.4), rgba(30,19,56,0.7));
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  footer {
+    position: relative;
+    z-index: 1;
+    margin-top: 6vh;
+    font-size: 0.8rem;
+    color: #6b5b8f;
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+  <div class="stars"></div>
+
+  <h1>오늘의 운세</h1>
+  <p class="subtitle">마음을 가라앉히고, 카드 한 장을 뽑아보세요</p>
+
+  <div class="stage">
+    <div class="card-scene">
+      <div class="card" id="card">
+        <div class="card-face card-back"></div>
+        <div class="card-face card-front">
+          <div class="card-symbol" id="cardSymbol"></div>
+          <div class="card-name" id="cardName"></div>
+          <div class="card-keyword" id="cardKeyword"></div>
+        </div>
+      </div>
+    </div>
+
+    <p class="message-box" id="messageBox"></p>
+
+    <button id="drawBtn">카드 뽑기</button>
+  </div>
+
+  <footer>✧ 오늘 하루, 당신에게 좋은 일만 가득하기를 ✧</footer>
+
+<script>
+  const cards = [
+    { symbol: "🌙", name: "달", keyword: "직관 · 변화", message: "숨겨진 마음이 드러나는 날. 직감을 믿고 따라가 보세요." },
+    { symbol: "⭐", name: "별", keyword: "희망 · 행운", message: "작은 행운이 조용히 다가오고 있어요. 기대해도 좋습니다." },
+    { symbol: "☀️", name: "태양", keyword: "활력 · 성공", message: "오늘은 자신감을 가지고 나서기 좋은 날입니다. 밝은 에너지가 함께해요." },
+    { symbol: "👁️", name: "눈", keyword: "통찰 · 주의", message: "평소보다 신중해야 할 순간이 있어요. 한 번 더 살펴보세요." },
+    { symbol: "🧭", name: "나침반", keyword: "방향 · 결정", message: "고민하던 일에 대한 답이 오늘 명확해질 거예요." },
+    { symbol: "🗝️", name: "열쇠", keyword: "기회", message: "우연히 찾아온 기회를 놓치지 마세요. 문이 열려 있습니다." },
+    { symbol: "🌊", name: "파도", keyword: "감정 · 유동", message: "감정의 흐름이 큰 날. 무리하지 말고 흐름에 몸을 맡기세요." },
+    { symbol: "🔥", name: "불꽃", keyword: "열정 · 도전", message: "새로운 도전을 시작하기에 더없이 좋은 기운이 감돕니다." }
+  ];
+
+  const card = document.getElementById('card');
+  const cardSymbol = document.getElementById('cardSymbol');
+  const cardName = document.getElementById('cardName');
+  const cardKeyword = document.getElementById('cardKeyword');
+  const messageBox = document.getElementById('messageBox');
+  const drawBtn = document.getElementById('drawBtn');
+
+  let busy = false;
+
+  function drawCard() {
+    if (busy) return;
+    busy = true;
+    drawBtn.disabled = true;
+
+    // reset if a card is already showing
+    if (card.classList.contains('flipped')) {
+      card.classList.remove('flipped');
+      messageBox.classList.remove('show');
+      setTimeout(() => {
+        performDraw();
+      }, 500);
+    } else {
+      performDraw();
+    }
+  }
+
+  function performDraw() {
+    card.classList.add('shuffling');
+
+    setTimeout(() => {
+      card.classList.remove('shuffling');
+
+      const pick = cards[Math.floor(Math.random() * cards.length)];
+      cardSymbol.textContent = pick.symbol;
+      cardName.textContent = pick.name;
+      cardKeyword.textContent = pick.keyword;
+      messageBox.textContent = pick.message;
+
+      card.classList.add('flipped');
+
+      setTimeout(() => {
+        messageBox.classList.add('show');
+        busy = false;
+        drawBtn.disabled = false;
+        drawBtn.textContent = "다시 뽑기";
+      }, 500);
+    }, 600);
+  }
+
+  drawBtn.addEventListener('click', drawCard);
+  card.addEventListener('click', drawCard);
+</script>
+</body>
+</html>

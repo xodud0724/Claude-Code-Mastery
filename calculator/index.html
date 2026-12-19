@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>계산기</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .calculator {
+      background: white;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      width: 320px;
+    }
+
+    .display {
+      background: #2d3436;
+      color: #00ff88;
+      font-size: 2.5rem;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: right;
+      margin-bottom: 20px;
+      min-height: 60px;
+      word-wrap: break-word;
+      word-break: break-all;
+      font-weight: bold;
+      font-family: 'Courier New', monospace;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      padding: 20px;
+      font-size: 1.5rem;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .number {
+      background: #f0f0f0;
+      color: #2d3436;
+    }
+
+    .number:hover {
+      background: #e0e0e0;
+    }
+
+    .operator {
+      background: #667eea;
+      color: white;
+    }
+
+    .operator:hover {
+      background: #5568d3;
+    }
+
+    .equals {
+      background: #00ff88;
+      color: #2d3436;
+      grid-column: span 2;
+    }
+
+    .equals:hover {
+      background: #00dd66;
+    }
+
+    .clear {
+      background: #ff6b6b;
+      color: white;
+      grid-column: span 2;
+    }
+
+    .clear:hover {
+      background: #ff5252;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="operator" onclick="inputOperator('/')">&divide;</button>
+      <button class="operator" onclick="inputOperator('*')">&times;</button>
+
+      <button class="number" onclick="inputNumber('7')">7</button>
+      <button class="number" onclick="inputNumber('8')">8</button>
+      <button class="number" onclick="inputNumber('9')">9</button>
+      <button class="operator" onclick="inputOperator('-')">-</button>
+
+      <button class="number" onclick="inputNumber('4')">4</button>
+      <button class="number" onclick="inputNumber('5')">5</button>
+      <button class="number" onclick="inputNumber('6')">6</button>
+      <button class="operator" onclick="inputOperator('+')">+</button>
+
+      <button class="number" onclick="inputNumber('1')">1</button>
+      <button class="number" onclick="inputNumber('2')">2</button>
+      <button class="number" onclick="inputNumber('3')">3</button>
+      <button class="number" onclick="inputNumber('.')">.</button>
+
+      <button class="number" onclick="inputNumber('0')" style="grid-column: span 2;">0</button>
+      <button class="equals" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    let display = document.getElementById('display');
+    let currentInput = '0';
+    let previousInput = '';
+    let operator = null;
+    let shouldResetDisplay = false;
+
+    function updateDisplay() {
+      // 연산자가 선택되었으면, 이전 값 + 연산자 + 현재 값을 보여줌
+      if (operator !== null && shouldResetDisplay) {
+        // 다음 숫자를 입력하기 전: "12 +" 처럼만 표시 (현재 값 생략)
+        display.textContent = `${previousInput} ${operator}`;
+      } else if (operator !== null) {
+        // 다음 숫자를 입력하는 중: "12 + 3" 처럼 전체 표시
+        display.textContent = `${previousInput} ${operator} ${currentInput}`;
+      } else {
+        // 연산자 선택 전: 지금 입력 중인 숫자만 표시
+        display.textContent = currentInput;
+      }
+    }
+
+    function inputNumber(num) {
+      if (shouldResetDisplay) {
+        currentInput = num;
+        shouldResetDisplay = false;
+      } else {
+        if (currentInput === '0' && num !== '.') {
+          currentInput = num;
+        } else if (num === '.' && currentInput.includes('.')) {
+          return;
+        } else {
+          currentInput += num;
+        }
+      }
+      updateDisplay();
+    }
+
+    function inputOperator(op) {
+      if (operator !== null && !shouldResetDisplay) {
+        calculate();
+      }
+      previousInput = currentInput;
+      operator = op;
+      shouldResetDisplay = true;
+      updateDisplay();  // 연산자를 눌렀을 때 즉시 화면에 반영
+    }
+
+    function calculate() {
+      if (operator === null || shouldResetDisplay) return;
+
+      let result;
+      const prev = parseFloat(previousInput);
+      const current = parseFloat(currentInput);
+
+      if (operator == '+') {
+        result = prev + current;
+      } else if (operator == '-') {
+        result = prev - current;
+      } else if (operator == '*') {
+        result = prev * current;
+      } else if (operator == '/') {
+        if (current == 0) {
+          result = 'Error';
+        } else {
+          result = prev / current;
+        }
+      }
+
+      // 계산 결과를 소수점 10자리까지 반올림해서, 불필요한 뒤쪽 0을 제거해서 표시
+      // Error 문자열은 그대로 통과
+      currentInput = typeof result === 'number'
+        ? String(parseFloat(result.toFixed(10)))
+        : String(result);
+      operator = null;
+      shouldResetDisplay = true;
+      updateDisplay();
+    }
+
+    function clearDisplay() {
+      currentInput = '0';
+      previousInput = '';
+      operator = null;
+      shouldResetDisplay = false;
+      updateDisplay();
+    }
+
+    updateDisplay();
+  </script>
+</body>
+</html>
